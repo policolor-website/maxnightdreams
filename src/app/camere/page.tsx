@@ -38,12 +38,14 @@ export default function RoomsPage() {
           {rooms.map((room, i) => (
             <Reveal key={room.slug} delay={i * 100}>
               <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${i % 2 === 1 ? "lg:[direction:rtl]" : ""}`}>
-                <div className="relative aspect-4/3 overflow-hidden group [direction:ltr]">
-                  <Image
-                    src={room.image}
-                    alt={room.name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                <div className="relative aspect-4/3 overflow-hidden group [direction:ltr] bg-black">
+                  <video
+                    src={room.videoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-night/40 to-transparent" />
                 </div>
